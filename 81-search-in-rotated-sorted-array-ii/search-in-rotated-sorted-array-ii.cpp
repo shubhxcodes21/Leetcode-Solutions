@@ -2,9 +2,6 @@ class Solution {
 public:
     bool search(vector<int>& nums, int target) {
         int low=0,high= nums.size()-1;
-        if(nums.size()==1)
-         if(nums[0]==target)
-          return true;
         while(low<=high)
         {
             int mid= low+(high-low)/2;
@@ -32,6 +29,5 @@ public:
            }
         }
         return false;
-        
     }
 };
