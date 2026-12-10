@@ -1,22 +1,17 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        ios::sync_with_stdio(false);
-        cin.tie(nullptr);
+       unordered_map<int,int> mpp;
+       for(int i=0;i<nums.size();i++)
+        mpp[nums[i]]=i;
+       
+       for(auto it : operations)
+       {
+        int index=mpp[it[0]];
+        nums[index]=it[1];
+        mpp[it[1]]=index;
+       }
+       return nums;
         
-        // Direct-address table using problem constraint (values <= 10^6)
-        vector<int> pos(1000001, -1);
-        for (int i = 0; i < nums.size(); ++i) {
-            pos[nums[i]] = i;
-        }
-        
-        // Pass by const reference to avoid copying inner vectors
-        for (const auto& op : operations) {
-            int idx = pos[op[0]];
-            nums[idx] = op[1];
-            pos[op[1]] = idx;
-        }
-        
-        return nums;
     }
 };
